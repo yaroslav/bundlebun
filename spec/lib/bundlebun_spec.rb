@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'open3'
+
 RSpec.describe Bundlebun do
   let(:binary_path) { Bundlebun::Runner.binary_path }
 
@@ -85,6 +87,22 @@ RSpec.describe Bundlebun do
   it 'attempts to load the rake task' do
     expect(described_class).to respond_to(:load_tasks)
     expect { described_class.load_tasks }.not_to raise_error
+  end
+
+  # Rails' test runner requires `rake/file_list`, which defines `Rake` without
+  # the rest of Rake. Requiring bundlebun after that must still load the tasks.
+  it 'loads the rake tasks when Rake is only partially loaded' do
+    script = <<~RUBY
+      require 'rake/file_list'
+      require 'bundlebun'
+      print Rake::Task.task_defined?('bun')
+    RUBY
+    lib = File.expand_path('../../lib', __dir__)
+
+    output, error, status = Open3.capture3(RbConfig.ruby, '-I', lib, '-e', script)
+
+    expect(status).to be_success, error
+    expect(output).to eq('true')
   end
 
   it 'has a binstub file in `exe/`' do

@@ -121,5 +121,10 @@ module Bundlebun
 end
 
 Bundlebun.prepend_to_path
-Bundlebun.load_tasks if defined?(Rake)
+if defined?(Rake)
+  # `Rake` can be defined without `Rake.load_rakefile` (e.g. Rails requires only
+  # `rake/file_list`), so load the rest of Rake before loading our tasks.
+  require 'rake'
+  Bundlebun.load_tasks
+end
 Bundlebun.load_integrations
