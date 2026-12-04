@@ -1,3 +1,7 @@
+## [Unreleased]
+
+- Fixed a `NoMethodError` that broke Rails app boot since 0.5.1 [#21], reported by @denjamio.
+
 ## [0.5.2] - 2026-11-19
 
 - Works with json 3.x.
