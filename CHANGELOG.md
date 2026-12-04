@@ -1,4 +1,4 @@
-## [Unreleased]
+## [0.5.3] - 2026-12-04
 
 - Fixed a `NoMethodError` that broke Rails app boot since 0.5.1 [#21], reported by @denjamio.
 
